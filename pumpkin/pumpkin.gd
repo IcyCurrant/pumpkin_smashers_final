@@ -28,7 +28,7 @@ func _ready() -> void:
 	sprite.texture = tex
 	
 	#scale
-	scale_ = 2
+	scale_ = 1
 	sprite.scale = Vector2(scale_, scale_)
 	
 	size_x = tex.get_size().x #for collider
@@ -44,17 +44,18 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	label.text = "HP: " + str(hp)
-	
 
 func _on_decay_timer_timeout() -> void:
 	queue_free()
 
-func _on_mouse_entered() -> void:
-	animation.play("damage")
-	particles.emitting = true
-	if animation.animation_finished:
-		hp -= 1
-	if hp <= 0:
-		animation.play("succumb")
-		if not animation.animation_finished:
-			queue_free()
+func _on_body_entered(body: Node2D) -> void:
+	if body:
+		if body.is_in_group("player"):
+			animation.play("damage")
+			particles.emitting = true
+			if animation.animation_finished:
+				hp -= 1
+			if hp <= 0:
+				animation.play("succumb")
+				if not animation.animation_finished:
+					queue_free()

@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cs7kw4um2ursr"]
+
+[ext_resource type="Texture2D" uid="uid://cfx3wn3xmnt6a" path="res://icon.svg" id="1_oul6g"]
+[ext_resource type="Script" uid="uid://1t7d0i6pp07u" path="res://player/player.gd" id="1_rkbax"]
+[ext_resource type="Script" uid="uid://cpdkivfe51ljr" path="res://player/State Machine.gd" id="3_g1dw6"]
+[ext_resource type="Script" uid="uid://bwkd3mkpggaef" path="res://player/Idle.gd" id="4_yw30f"]
+[ext_resource type="Script" uid="uid://bfnq5n4jh3n1d" path="res://player/Run.gd" id="5_qjkh3"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kqu6x"]
+radius = 8.0
+height = 32.0
+
+[node name="player" type="CharacterBody2D" unique_id=1452665510]
+script = ExtResource("1_rkbax")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=653714586]
+scale = Vector2(0.125, 0.25)
+texture = ExtResource("1_oul6g")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=147419067]
+shape = SubResource("CapsuleShape2D_kqu6x")
+
+[node name="State Machine" type="Node" parent="." unique_id=646159709 node_paths=PackedStringArray("inital_state")]
+script = ExtResource("3_g1dw6")
+inital_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="State Machine" unique_id=1750191656 node_paths=PackedStringArray("player")]
+script = ExtResource("4_yw30f")
+player = NodePath("../..")
+metadata/_custom_type_script = "uid://bwkd3mkpggaef"
+
+[node name="Run" type="Node" parent="State Machine" unique_id=507219440 node_paths=PackedStringArray("player")]
+script = ExtResource("5_qjkh3")
+player = NodePath("../..")
+metadata/_custom_type_script = "uid://bfnq5n4jh3n1d"

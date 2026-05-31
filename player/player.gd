@@ -1,13 +1,8 @@
 extends CharacterBody2D
 
-var speed := 5000.0
-var dir 
-
 func _ready() -> void:
+	print(self.get_path())
 	add_to_group("player")
 
-func _process(delta: float) -> void:
-	dir = Input.get_vector("left","right", "up", "down").normalized()
-	velocity = speed * dir * delta
-	
+func _physics_process(delta: float) -> void:
 	move_and_slide()

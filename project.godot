@@ -15,10 +15,6 @@ run/main_scene="uid://cgy16vp51t8i"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
-[autoload]
-
-StateMachine="*uid://cry2q7qb02ocs"
-
 [input]
 
 left={
@@ -61,3 +57,4 @@ smash={
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="mobile"
+viewport/hdr_2d=true
